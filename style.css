@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+    min-height: 100vh;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container - telefon ekranı boyutunda */
+.container {
+    width: 100%;
+    max-width: 414px;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Mektup Bölümü */
+.letter-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Zarf */
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.envelope-front {
+    width: 100%;
+    height: 100%;
+    background: #d4a574;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.6s ease, clip-path 0.6s ease;
+    z-index: 2;
+    overflow: visible;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #c8965a;
+    clip-path: polygon(0 0, 100% 0, 50% 50%);
+    border-radius: 8px 8px 0 0;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 3;
+}
+
+/* Zarf çiçeği - Sadece kapalı zarfta görünür */
+.envelope-flower {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 48px;
+    z-index: 4;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Zarf açıldığında çiçek gizlensin */
+.envelope.opened .envelope-flower {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Kart - Başlangıçta gizli, zarfın içinde */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%) scale(0);
+    width: 260px;
+    height: 180px;
+    background: #d4b3e8;
+    border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    transition: transform 0.8s ease-out, opacity 0.4s ease;
+    opacity: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card-text {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Zarf açıldığında - Kart zarfın içinde */
+.envelope.opened .envelope-flap {
+    transform: rotateX(-180deg);
+    z-index: 1;
+}
+
+.envelope.opened .card {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-45%) scale(0.8);
+    z-index: 0;
+}
+
+/* Zarf açıldığında front'un sadece alt kısmını göster (üst açık kalsın) */
+.envelope.opened .envelope-front {
+    z-index: 1;
+    transform: scale(0.95);
+    clip-path: polygon(0 25%, 100% 25%, 100% 100%, 0 100%);
+    border-radius: 0 0 8px 8px;
+}
+
+/* Zarfın alt kenar bandını ekle */
+.envelope.opened .envelope-front::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: #d4a574;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Zarf açık ve kart dışarıda - Kart yukarı çıksın, zarf değişmesin */
+.envelope.opened.card-out .card {
+    transform: translateX(-50%) translateY(-280px) scale(1);
+    z-index: 0;
+}
+
+.envelope.opened.card-out .envelope-front {
+    /* Zarf hep aynı kalsın - değişmesin */
+    clip-path: polygon(0 25%, 100% 25%, 100% 100%, 0 100%);
+    border-radius: 0 0 8px 8px;
+    transform: scale(0.95);
+}
+
+/* Talimat metni */
+.instruction {
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    font-weight: 500;
+    opacity: 0.9;
+    animation: pulse 2s infinite;
+    transition: opacity 0.3s ease;
+}
+
+.instruction.hidden {
+    opacity: 0;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Küçük telefon ekranları için */
+@media (max-width: 375px) {
+    .container {
+        padding: 16px;
+    }
+    
+    .envelope {
+        width: 240px;
+        height: 170px;
+    }
+    
+    .card {
+        width: 220px;
+        height: 160px;
+    }
+    
+    .envelope.opened.card-out .card {
+        transform: translateX(-50%) translateY(-240px) scale(1);
+    }
+}
